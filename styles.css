@@ -559,6 +559,8 @@ html.loading .stage { opacity: 0; transform: scale(.86); animation: hFail .01s 9
 .svc > i:first-child { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; color: var(--gold-hi); background: linear-gradient(145deg, var(--wine-2), var(--wine-d)); box-shadow: inset 0 0 0 1px rgba(232, 184, 74, .3); transition: transform .6s var(--ease), background .3s, color .3s; }
 .svc-t { font: 600 15.5px/1.25 var(--ff-b); color: var(--cream); }
 .svc-d { grid-column: 2; font-size: 13px; line-height: 1.45; color: var(--mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+.svc-tel { grid-column: 2; display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 500 12.5px/1.3 var(--ff-b); color: var(--gold-hi); }
+.svc-tel i { font-size: 13px; flex: none; }
 .svc-go { position: absolute; right: 14px; top: 14px; font-size: 18px; color: var(--gold); opacity: .55; transition: transform .5s var(--ease), opacity .3s; }
 .svc:hover { border-color: rgba(232, 184, 74, .55); background: rgba(232, 184, 74, .07); transform: translateY(-2px); }
 .svc:hover > i:first-child { transform: rotate(-8deg) scale(1.06); background: linear-gradient(145deg, var(--gold-hi), var(--gold-lo)); color: var(--ink); }
@@ -733,6 +735,7 @@ html:not(.has-gsap) .steps-line span { transform: none; }
     transition: border-color .35s, background .35s, transform .5s var(--ease);
 }
 .of-tab > i { grid-row: 1 / 3; grid-column: 2; align-self: center; justify-self: end; color: var(--gold); opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .5s var(--ease); display: none; }
+.of-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .of-city { font: 700 1.1rem/1.1 var(--ff-d); letter-spacing: -.02em; color: var(--cream); }
 .of-name { font-size: 13px; color: var(--mut); }
 .of-tab:hover { border-color: var(--line-2); }
@@ -765,6 +768,7 @@ html:not(.has-gsap) .steps-line span { transform: none; }
 .q-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
 .q-a > div { overflow: hidden; }
 .q-a p { padding: 0 22px 22px; color: var(--mut); max-width: 62ch; }
+.q-a p a { color: var(--gold-hi); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .q button[aria-expanded="true"] + .q-a, .q-a.is-open { grid-template-rows: 1fr; }
 
 /* ---------- 18. Contacto ---------- */
@@ -772,6 +776,9 @@ html:not(.has-gsap) .steps-line span { transform: none; }
 .contact-glow { position: absolute; left: 50%; top: 20%; translate: -50% 0; width: 90vmax; height: 60vmax; border-radius: 50%; background: radial-gradient(circle, rgba(232, 184, 74, .18), transparent 62%); pointer-events: none; }
 .contact-grid { position: relative; display: grid; gap: 36px; align-items: center; }
 .contact-copy { display: grid; gap: 22px; justify-items: start; }
+.contact-ins { color: var(--mut); font-size: 15px; line-height: 1.5; }
+.contact-ins a { color: var(--gold-hi); font-weight: 600; transition: color .3s; }
+.contact-ins a:hover { color: var(--gold); }
 .form { display: grid; gap: 16px; padding: clamp(20px, 4vw, 36px); border-radius: var(--r-l); background: rgba(15, 6, 8, .72); border: 1px solid var(--line-2); backdrop-filter: blur(16px); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .9); }
 .form h3 { font: 700 1.6rem/1.1 var(--ff-d); letter-spacing: -.03em; color: var(--cream); }
 .field { display: grid; gap: 7px; }
