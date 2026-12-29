@@ -1026,7 +1026,7 @@
     function prepareText() {
         const el = $('[data-words]');
         if (!el) return;
-        const hl = /laberinto|techo|español|vecino/i;
+        const hl = /laberinto|techo|español|inglés|vecino/i;
         el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w${hl.test(w) ? ' hl' : ''}">${w}</span>`).join(' ');
     }
 
