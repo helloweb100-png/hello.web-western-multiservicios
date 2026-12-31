@@ -645,7 +645,7 @@ html:not(.has-gsap) .exp-text { position: static; opacity: 1; padding-top: 24px;
 .vids-head { display: grid; gap: 18px; margin-bottom: clamp(30px, 5vw, 60px); }
 .vid { margin: 0; display: grid; gap: 12px; align-content: start; }
 .vid video {
-    display: block; width: 100%; object-fit: cover; background: #000;
+    display: block; width: 100%; height: auto; object-fit: contain; background: #000;
     border-radius: var(--r-m);
     box-shadow: 0 0 0 1px rgba(232, 184, 74, .22), 0 34px 54px -30px rgba(0, 0, 0, .9);
 }
