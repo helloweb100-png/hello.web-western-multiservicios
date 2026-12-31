@@ -640,6 +640,29 @@ html:not(.has-gsap) .exp-text { position: static; opacity: 1; padding-top: 24px;
 .tour-gal img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .tour-gal figure:hover img { transform: scale(1.07); }
 
+/* ---------- 12b. Videos ---------- */
+.vids { padding: var(--sec) 0; background: var(--bg); }
+.vids-head { display: grid; gap: 18px; margin-bottom: clamp(30px, 5vw, 60px); }
+.vid { margin: 0; display: grid; gap: 12px; align-content: start; }
+.vid video {
+    display: block; width: 100%; object-fit: cover; background: #000;
+    border-radius: var(--r-m);
+    box-shadow: 0 0 0 1px rgba(232, 184, 74, .22), 0 34px 54px -30px rgba(0, 0, 0, .9);
+}
+.vid figcaption { font: 500 12px/1.4 var(--ff-m); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.vid-wide { margin-bottom: clamp(22px, 4vw, 44px); }
+.vid-wide video { aspect-ratio: 16 / 9; }
+/* Móvil: tira horizontal con imán. Escritorio: cuadrícula de 4 */
+.vids-row {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut) 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.vids-row::-webkit-scrollbar { display: none; }
+.vids-row > * { flex: 0 0 min(66vw, 270px); scroll-snap-align: start; }
+.vids-row video { aspect-ratio: 9 / 16; }
+
 /* ---------- 13. iClick ---------- */
 .iclick { position: relative; padding: var(--sec) 0; overflow: clip; background: linear-gradient(180deg, var(--bg), #1b0709 55%, var(--bg)); }
 .iclick-glow { position: absolute; width: 72vmax; height: 72vmax; right: -44vmax; top: -6vmax; border-radius: 50%; background: radial-gradient(circle, rgba(110, 24, 36, .65), transparent 62%); filter: blur(30px); pointer-events: none; }
@@ -927,6 +950,10 @@ html.loading .wa-float { opacity: 0; transform: translateY(30px); }
 
     .tour-grid { grid-template-columns: minmax(280px, .8fr) 1.2fr; gap: clamp(40px, 7vw, 110px); }
     .tour-copy { order: 0; }
+
+    .vids-head { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: end; gap: clamp(24px, 5vw, 80px); }
+    .vid-wide { max-width: 880px; margin-inline: auto; }
+    .vids-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-inline: 0; padding: 0 0 20px; overflow: visible; }
 
     .bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(280px, auto); }
     .bx-img { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; }

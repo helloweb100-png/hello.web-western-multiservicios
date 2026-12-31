@@ -775,6 +775,12 @@
         sync();
     }
 
+    // Galería de videos: al darle play a uno, los demás se pausan
+    function initVideoGallery() {
+        const vids = $$('.vid video');
+        vids.forEach((v) => v.addEventListener('play', () => vids.forEach((o) => { if (o !== v) o.pause(); })));
+    }
+
     function initForm() {
         const form = $('#wa-form');
         if (!form) return;
@@ -1049,7 +1055,7 @@
             root.classList.remove('has-gsap');
             $$('[data-reveal]').forEach((n) => { n.style.opacity = 1; n.style.transform = 'none'; });
         }
-        initFinder(); initOffices(); initFaq(); initVideo(); initForm(); initWaTip(); initPointerFx();
+        initFinder(); initOffices(); initFaq(); initVideo(); initVideoGallery(); initForm(); initWaTip(); initPointerFx();
         try { initTranslate(); } catch (e) { console.warn('translate', e); }
         runLoader();
         if (animate) {
